@@ -1,0 +1,17 @@
+/* Hover animations for nav links, buttons, and category boxes */
+.nav-link:hover, .btn:hover, .cat-box:hover { animation: hoverScale 0.3s ease-in-out; }
+
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes hoverScale {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+/* Utility classes */
+.reveal-on-scroll { opacity: 0; }
+.anim-fade-in-up { animation: fadeInUp 0.6s ease-out forwards; }
+.anim-hover-scale:hover { animation: hoverScale 0.3s ease-in-out; }
+/* Subtle pulse for brand already defined elsewhere */

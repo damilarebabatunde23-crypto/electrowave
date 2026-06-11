@@ -1,0 +1,248 @@
+{% extends 'shop/base.html' %}
+{% load static %}
+
+{% block title %}Electro - Home{% endblock %}
+
+{% block content %}
+
+<!-- Hero Carousel -->
+<div class="hero-carousel">
+    <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel">
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"></button>
+            <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1"></button>
+        </div>
+        <div class="carousel-inner">
+            <div class="carousel-item active">
+                <div style="height:480px;background:linear-gradient(135deg,#0F2C59,#1A4A8A);display:flex;align-items:center;position:relative;overflow:hidden;">
+                    <div class="container" style="position:relative;z-index:2;">
+                        <div class="row align-items-center">
+                            <div class="col-lg-6">
+                                <span class="badge mb-3" style="background:#F0A500;padding:8px 18px;font-size:12px;letter-spacing:1px;">NEW ARRIVALS 2025</span>
+                                <h1 style="font-size:3rem;font-weight:900;color:#fff;line-height:1.1;margin-bottom:20px;">Latest Tech<br><span style="color:#F0A500;">At Your Fingertips</span></h1>
+                                <p style="color:rgba(255,255,255,.75);margin-bottom:30px;font-size:15px;">Discover the best deals on smartphones, laptops, audio and more. Free shipping on orders over $50.</p>
+                                <a href="{% url 'bestseller' %}" class="btn btn-secondary px-5 py-3 me-3" style="border-radius:8px;font-weight:700;">Shop Now <i class="fas fa-arrow-right ms-2"></i></a>
+                                <a href="{% url 'contact' %}" class="btn" style="background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:8px;padding:12px 24px;">Learn More</a>
+                            </div>
+                            <div class="col-lg-6 text-center d-none d-lg-block">
+                                <img src="{% static 'shop/img/carousel-1.png' %}" alt="Hero" style="max-height:380px;object-fit:contain;filter:drop-shadow(0 20px 40px rgba(0,0,0,.3));">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="carousel-item">
+                <div style="height:480px;background:linear-gradient(135deg,#1A1A2E,#0F2C59);display:flex;align-items:center;position:relative;overflow:hidden;">
+                    <div class="container" style="position:relative;z-index:2;">
+                        <div class="row align-items-center">
+                            <div class="col-lg-6">
+                                <span class="badge mb-3" style="background:#F0A500;padding:8px 18px;font-size:12px;letter-spacing:1px;">MEGA SALE — UP TO 50% OFF</span>
+                                <h1 style="font-size:3rem;font-weight:900;color:#fff;line-height:1.1;margin-bottom:20px;">Premium Sound<br><span style="color:#F0A500;">Unbeatable Price</span></h1>
+                                <p style="color:rgba(255,255,255,.75);margin-bottom:30px;font-size:15px;">Our audio collection is here. Wireless earbuds, headphones, and speakers for every lifestyle.</p>
+                                <a href="{% url 'bestseller' %}" class="btn btn-secondary px-5 py-3" style="border-radius:8px;font-weight:700;">Browse Deals <i class="fas fa-tag ms-2"></i></a>
+                            </div>
+                            <div class="col-lg-6 text-center d-none d-lg-block">
+                                <img src="{% static 'shop/img/carousel-2.png' %}" alt="Hero" style="max-height:380px;object-fit:contain;filter:drop-shadow(0 20px 40px rgba(0,0,0,.3));">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <button class="carousel-control-prev" style="left:20px;width:48px;height:48px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.15);border-radius:50%;backdrop-filter:blur(4px);" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" style="right:20px;width:48px;height:48px;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.15);border-radius:50%;backdrop-filter:blur(4px);" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+    </div>
+</div>
+
+<!-- Category Icons -->
+<div class="py-5" style="background:#fff;">
+    <div class="container">
+        <div class="row g-3">
+            {% for icon, label in category_icons %}
+            <div class="col-6 col-sm-4 col-lg-2">
+                <a href="{% url 'bestseller' %}" class="cat-box">
+                    <div class="cat-icon"><i class="{{ icon }}"></i></div>
+                    <div class="cat-name">{{ label }}</div>
+                </a>
+            </div>
+            {% empty %}
+            {% for icon, label in default_categories %}
+            <div class="col-6 col-sm-4 col-lg-2">
+                <a href="{% url 'bestseller' %}" class="cat-box">
+                    <div class="cat-icon"><i class="{{ icon }}"></i></div>
+                    <div class="cat-name">{{ label }}</div>
+                </a>
+            </div>
+            {% endfor %}
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- Featured Products -->
+<div class="py-5">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <h2 class="section-title">Featured Products</h2>
+            <a href="{% url 'bestseller' %}" class="view-all-link">View All <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="row g-4">
+            {% for product in all_products %}
+            <div class="col-6 col-sm-4 col-lg-3">
+                <div class="product-card">
+                    <div class="card-img-wrap">
+                        {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        {% else %}
+                        <img src="{% static 'shop/img/product-1.png' %}" alt="{{ product.name }}">
+                        {% endif %}
+                        {% if product.discount_percent %}
+                        <span class="badge-discount">-{{ product.discount_percent }}%</span>
+                        {% endif %}
+                        <div class="card-actions">
+                            <a href="{% url 'product_detail' product.slug %}"><i class="fas fa-eye"></i></a>
+                            <a href="{% url 'add_to_cart' product.pk %}"><i class="fas fa-heart"></i></a>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="product-cat">{{ product.category.name }}</div>
+                        <div class="product-name"><a href="{% url 'product_detail' product.slug %}">{{ product.name }}</a></div>
+                        <div class="stars">★★★★★</div>
+                        <div class="product-price">
+                            <span class="new-price">${{ product.price }}</span>
+                            {% if product.old_price %}<span class="old-price">${{ product.old_price }}</span>{% endif %}
+                        </div>
+                        <form method="post" action="{% url 'add_to_cart' product.pk %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="quantity" value="1">
+                            <button type="submit" class="btn-add-cart"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center py-5">
+                <i class="fas fa-box-open fa-3x mb-3" style="color:#E5E7EB;"></i>
+                <p style="color:#6B7280;">No products yet. <a href="/admin/shop/product/add/">Add some from the admin panel.</a></p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<!-- Promo Banners -->
+<div class="py-4">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <div class="promo-banner">
+                    <img src="{% static 'shop/img/product-banner.jpg' %}" alt="">
+                    <div class="promo-content">
+                        <small>Limited Time</small>
+                        <h3>Up to 40% Off<br>Headphones</h3>
+                        <p>Premium audio for less. Today only.</p>
+                        <a href="{% url 'bestseller' %}" class="btn btn-secondary">Shop Now <i class="fas fa-arrow-right ms-1"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="promo-banner" style="background:linear-gradient(135deg,#1A1A2E,#0F2C59);">
+                    <img src="{% static 'shop/img/product-banner-2.jpg' %}" alt="">
+                    <div class="promo-content">
+                        <small>Flash Sale</small>
+                        <h3>Newest Phones<br>Best Prices</h3>
+                        <p>Only while stocks last. Don't miss out.</p>
+                        <a href="{% url 'bestseller' %}" class="btn btn-secondary">Browse Phones <i class="fas fa-arrow-right ms-1"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Bestsellers -->
+{% if bestsellers %}
+<div class="py-5" style="background:#fff;">
+    <div class="container">
+        <div class="d-flex justify-content-between align-items-end mb-4">
+            <h2 class="section-title">Best Sellers</h2>
+            <a href="{% url 'bestseller' %}" class="view-all-link">View All <i class="fas fa-arrow-right"></i></a>
+        </div>
+        <div class="row g-4">
+            {% for product in bestsellers %}
+            <div class="col-6 col-sm-4 col-lg-3">
+                <div class="product-card">
+                    <div class="card-img-wrap">
+                        {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}">
+                        {% else %}
+                        <img src="{% static 'shop/img/product-{{ forloop.counter }}.png' %}" alt="{{ product.name }}">
+                        {% endif %}
+                        {% if product.discount_percent %}
+                        <span class="badge-discount">-{{ product.discount_percent }}%</span>
+                        {% endif %}
+                    </div>
+                    <div class="card-body">
+                        <div class="product-cat">{{ product.category.name }}</div>
+                        <div class="product-name"><a href="{% url 'product_detail' product.slug %}">{{ product.name }}</a></div>
+                        <div class="stars">★★★★★</div>
+                        <div class="product-price">
+                            <span class="new-price">${{ product.price }}</span>
+                            {% if product.old_price %}<span class="old-price">${{ product.old_price }}</span>{% endif %}
+                        </div>
+                        <form method="post" action="{% url 'add_to_cart' product.pk %}">
+                            {% csrf_token %}
+                            <input type="hidden" name="quantity" value="1">
+                            <button type="submit" class="btn-add-cart"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endif %}
+
+<!-- Features Strip -->
+<div class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            {% for icon, title, desc in features %}
+            <div class="col-sm-6 col-lg-3">
+                <div class="text-center p-4 rounded-3 bg-white border">
+                    <div class="mx-auto mb-3 d-flex align-items-center justify-content-center" style="width:60px;height:60px;background:#EEF2FF;border-radius:50%;font-size:24px;color:#0F2C59;">
+                        <i class="{{ icon }}"></i>
+                    </div>
+                    <h6 style="font-weight:700;color:#0F2C59;">{{ title }}</h6>
+                    <p class="mb-0" style="font-size:13px;color:#6B7280;">{{ desc }}</p>
+                </div>
+            </div>
+            {% empty %}
+            {% for item in default_features %}
+            <div class="col-sm-6 col-lg-3">
+                <div class="text-center p-4 rounded-3 bg-white border">
+                    <div class="mx-auto mb-3 d-flex align-items-center justify-content-center" style="width:60px;height:60px;background:#EEF2FF;border-radius:50%;font-size:24px;color:#0F2C59;">
+                        <i class="{{ item.0 }}"></i>
+                    </div>
+                    <h6 style="font-weight:700;color:#0F2C59;">{{ item.1 }}</h6>
+                    <p class="mb-0" style="font-size:13px;color:#6B7280;">{{ item.2 }}</p>
+                </div>
+            </div>
+            {% endfor %}
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+// Default categories (if none from DB)
+</script>
+{% endblock %}
